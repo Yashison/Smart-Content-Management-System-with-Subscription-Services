@@ -1,0 +1,106 @@
+
+{% extends 'client/navbar.html' %}
+
+{% block content %}
+
+    <br>
+
+    <div class="container bg-white shadow-md p-4 form-layout text-center">
+
+        <h5> Subscription plans </h5>
+
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="container bg-white shadow-md p-5 form-layout text-center">
+
+            <h5> Standard subscription </h5>
+            <hr>
+
+            <p> Join us for standard access here: </p>
+
+            <strong> (Limited article access) </strong>
+
+            <hr>
+
+            <div id="paypal-button-container-P-0FD164336D9583225M3X5B4Q"></div>
+            <script src="https://www.paypal.com/sdk/js?client-id=AQwq_T4BEi-a0sKY6JMefsbhHn6hT3YJ35dTt1idLdm1nLdYf00eFAuI8_SHJObS3VIvkw7rVDVvT0vx&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
+            <script>
+            paypal.Buttons({
+                style: {
+                    shape: 'rect',
+                    color: 'gold',
+                    layout: 'vertical',
+                    label: 'subscribe'
+                },
+                createSubscription: function(data, actions) {
+                    return actions.subscription.create({
+                    /* Creates the subscription */
+                    plan_id: 'P-0FD164336D9583225M3X5B4Q'
+                    });
+                },
+                onApprove: function(data, actions) {
+                    var current_url = '/client/create-subscription/' + data.subscriptionID + "/Standard" 
+                    
+                    window.open(current_url, '_self')
+                }
+            }).render('#paypal-button-container-P-0FD164336D9583225M3X5B4Q'); // Renders the PayPal button
+            </script>
+
+        </div>
+
+
+        <div class="container bg-white shadow-md p-5 form-layout text-center">
+
+            <h5> Premium subscription </h5>
+            <hr>
+
+            <p> Elevate your experience with premium here: </p>
+
+            <strong> (Full article access) </strong>
+
+            <hr>
+
+            <div id="paypal-button-container-P-2HW76376W37272339M3X5DUI"></div>
+            
+            <script>
+              paypal.Buttons({
+                  style: {
+                      shape: 'rect',
+                      color: 'gold',
+                      layout: 'vertical',
+                      label: 'subscribe'
+                  },
+                  createSubscription: function(data, actions) {
+                    return actions.subscription.create({
+                      /* Creates the subscription */
+                      plan_id: 'P-2HW76376W37272339M3X5DUI'
+                    });
+                  },
+                  onApprove: function(data, actions) {
+                    var current_url = '/client/create-subscription/' + data.subscriptionID + "/Premium" 
+                    
+                    window.open(current_url, '_self') 
+                  }
+              }).render('#paypal-button-container-P-2HW76376W37272339M3X5DUI'); // Renders the PayPal button
+            </script>
+
+        </div>
+
+
+
+    </div>
+
+    <br>
+
+
+
+{% endblock %}
+
+
+
+
